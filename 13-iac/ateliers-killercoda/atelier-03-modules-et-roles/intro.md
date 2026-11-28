@@ -20,8 +20,9 @@ Cette VM est neuve : on réinstalle Ansible et on prépare le projet.
 
 ```bash
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq ansible >/dev/null
+retry() { for i in 1 2 3; do "$@" && return 0; echo "Tentative $i échouée, nouvelle tentative dans 5 s..."; sleep 5; done; return 1; }
+retry apt-get update -qq
+retry apt-get install -y -qq ansible >/dev/null
 ansible --version | head -n 1
 mkdir -p ~/ansible-roles && cd ~/ansible-roles
 cat > inventaire.ini <<'EOF'

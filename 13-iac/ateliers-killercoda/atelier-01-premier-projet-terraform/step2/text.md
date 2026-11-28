@@ -35,6 +35,8 @@ cat sortie/bienvenue.txt
 
 > Si le plan annonce « No changes » alors que vous avez modifié le fichier, vérifiez que vous avez bien écrit dans `~/tf-premier/sortie/bienvenue.txt`.
 
+> 💡 **Si `terraform plan` affiche « No changes »** : Terraform n'a pas détecté la modification du fichier. Vérifiez d'abord que vous avez bien exécuté `terraform apply` **avant** de modifier le fichier. Si le problème persiste, exécutez `terraform state rm local_file.bienvenue` puis `terraform plan -no-color | tee plan-derive.txt` à nouveau. Le plan annoncera alors une **création** (`+`) et non une dérive, puisque la ressource n'est plus suivie par le state ; le `terraform apply` suivant **réécrira le fichier** avec le contenu décrit par le code.
+
 ## C. Détruire
 
 ```bash

@@ -62,6 +62,8 @@ data "local_file" "existant" {            # LIT un fichier : ne le crée ni ne l
 
 > 💡 **Conseil** : **épingle toujours** la version des providers (`version = "~> 2.5"`). Sans cela, un `init` futur peut télécharger une version majeure aux comportements différents. Le fichier **`.terraform.lock.hcl`**, créé par `init`, enregistre les versions et les empreintes exactes : **commite-le** dans Git.
 
+> 💡 **Note** — Dans les ateliers, le provider est épinglé à `= 2.5.3` (version exacte) pour garantir la reproductibilité du lab. Dans un vrai projet, `~> 2.5` est préférable : il autorise les correctifs (2.5.x) sans sauter de version mineure. Les deux approches sont valides selon le contexte (lab vs production).
+
 ## 3. Variables, locals et outputs
 
 ```hcl

@@ -30,6 +30,67 @@ Ce guide t'accompagne **de l'installation jusqu'aux cas avancés** :
 
 Sans cette étape, aucun atelier ne fonctionnera. Ne saute pas ce guide.
 
+## 🎯 Parcours recommandés
+
+Tu n'as pas besoin de tout suivre : choisis le parcours qui correspond à ton objectif. Détails, séquences et limites de chaque parcours : **[PARCOURS-RECOMMANDES.md](./PARCOURS-RECOMMANDES.md)**.
+
+- **A. DevOps Junior (socle)** : 00 → 04, 06, 07, 08, 09, 12 (≈ 61 h).
+- **B. SRE / Fiabilité** : socle A, puis 10 → 11, avec 13 → 15 → 16 en complément (≈ 104 h).
+- **C. Cloud / Platform Engineer** : socle A, puis 13 → 14 → 15 → 16 → 17 (≈ 100 h).
+- **D. DevSecOps** : socle A, puis 13 → 15 → 16 (≈ 86 h).
+- **E. Complet** : 00 → 18 dans l'ordre pédagogique (≈ 126 h).
+
+*Durées indicatives, non mesurées sur des apprenants.*
+
+## 📋 Prérequis
+
+Chaque module indique ce qu'il suppose acquis. La **[matrice complète des prérequis (PREREQUISITES.md)](./PREREQUISITES.md)** les rassemble : obligatoires, recommandés, public visé, durée estimée et caractère optionnel.
+
+Dépendances entre modules (trait plein = obligatoire, pointillé = recommandé). Les numéros sont ceux des dossiers, pas l'ordre de lecture :
+
+```mermaid
+flowchart TD
+    M00["00 Installation"] --> M01["01 Linux fond."]
+    M01 --> M02["02 Linux interm."] --> M03["03 Linux avancé"] --> M04["04 Linux expert"]
+    M03 --> M06["06 Réseaux"]
+    M01 --> M07["07 Git"]
+    M02 --> M05["05 Outils DevOps<br/>(optionnel)"]
+    M05 -.-> M07
+    M05 -.-> M08
+    M04 --> M08["08 Docker"]
+    M06 --> M08
+    M08 --> M09["09 Kubernetes"]
+    M04 --> M09
+    M06 --> M09
+    M07 --> M12["12 CI/CD"]
+    M08 --> M12
+    M09 --> M12
+    M04 --> M10["10 Monitoring"]
+    M09 --> M10
+    M10 --> M11["11 SRE"]
+    M12 --> M11
+    M07 --> M11
+    M12 --> M13["13 IaC"]
+    M07 --> M13
+    M13 --> M14["14 Cloud AWS"]
+    M08 --> M14
+    M13 --> M15["15 GitOps"]
+    M12 --> M15
+    M09 --> M15
+    M15 --> M16["16 DevSecOps"]
+    M12 --> M16
+    M15 --> M17["17 Platform Eng.<br/>(senior, optionnel)"]
+    M16 --> M17
+    M13 -.-> M17
+    M14 -.-> M17
+    M14 --> M18["18 FinOps<br/>(senior, optionnel)"]
+    M09 --> M18
+    M10 -.-> M18
+    M17 -.-> M18
+```
+
+Les prérequis déjà impliqués par un autre (exemple : 01 pour le 03) ne sont pas tous tracés pour garder le diagramme lisible : la matrice les détaille.
+
 ## 🧠 Philosophie pédagogique
 
 - **Théorie avant pratique** : chaque atelier est précédé d'un cours qui explique le *pourquoi*, y compris le fonctionnement interne (inodes, namespaces, netfilter, TSDB…).

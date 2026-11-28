@@ -1,5 +1,11 @@
 # Module 07 — Git branching interactif
 
+## 📋 Prérequis
+
+- **Modules obligatoires** : [01 Linux fondamentaux](../01-linux-fondamentaux/README.md).
+- **Modules recommandés** : [05 Outils DevOps](../05-devops-outils/README.md).
+- Voir [PREREQUISITES.md](../PREREQUISITES.md) pour la matrice complète.
+
 ## Pourquoi ce module ?
 
 Le [module 05](../05-devops-outils/cours/01-git-workflow.md) vous a appris à utiliser Git. Ce module vous apprend à
@@ -12,7 +18,7 @@ Pour cela, le module combine des cours illustrés (diagrammes Mermaid), des atel
 
 > Ce module est **indépendant** des cours Linux (01 à 04) : seule la maîtrise de la console (module 01) et les bases de Git (module 05) sont supposées.
 
-## Prérequis
+## Prérequis techniques
 
 - Savoir utiliser la console ([module 01](../01-linux-fondamentaux/cours/03-navigation-commandes-base.md)).
 - Git installé et configuré : `git --version`, `git config --global user.name`, `user.email` (voir la [checklist du module 00](../00-installation-ubuntu-vm/checklist-post-installation.md)).

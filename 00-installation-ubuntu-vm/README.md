@@ -1,5 +1,11 @@
 # Module 00 — Installation de Rocky Linux 9 en machine virtuelle
 
+## 📋 Prérequis
+
+- **Modules obligatoires** : aucun (premier module du cursus).
+- **Modules recommandés** : aucun.
+- Voir [PREREQUISITES.md](../PREREQUISITES.md) pour la matrice complète.
+
 > 📘 **Tu vas construire ta propre VM Rocky 9** en suivant les instructions de `environnement/` (`make up`). Voir [GUIDE-ENVIRONNEMENT.md](../GUIDE-ENVIRONNEMENT.md) pour la procédure complète : c'est la voie recommandée, elle ne demande aucune installation manuelle du système.
 > **Si tu ne peux pas utiliser Vagrant**, ou si tu veux comprendre ce qui se passe sous le capot, voici la procédure d'installation **manuelle** de Rocky Linux 9 (VirtualBox ou VMware).
 > **Si tu dois recréer la VM manuellement** (pas de Vagrant possible, VMware imposé, besoin de comprendre l'installation), voici la procédure pour **Rocky Linux 9** : ce module la décrit pas à pas avec VirtualBox et VMware.

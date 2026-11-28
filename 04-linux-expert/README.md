@@ -1,7 +1,12 @@
 # Module 04 — Linux expert
 
-> 📘 **Prérequis** : avoir suivi le [Guide de l'environnement](../GUIDE-ENVIRONNEMENT.md) et disposer de la VM Rocky 9 fonctionnelle.
-> Les commandes de ce module s'exécutent dans la VM (`vagrant ssh`).
+## 📋 Prérequis
+
+- **Modules obligatoires** : [00 Installation](../00-installation-ubuntu-vm/README.md), [01 Linux fondamentaux](../01-linux-fondamentaux/README.md), [02 Linux intermédiaire](../02-linux-intermediaire/README.md), [03 Linux avancé](../03-linux-avance/README.md).
+- **Modules recommandés** : aucun.
+- Voir [PREREQUISITES.md](../PREREQUISITES.md) pour la matrice complète.
+
+> 🖥️ **Environnement** : avoir suivi le [Guide de l'environnement](../GUIDE-ENVIRONNEMENT.md) et disposer de la VM Rocky 9 fonctionnelle. Les commandes de ce module s'exécutent dans la VM (`vagrant ssh`).
 
 Ce module couvre la performance du noyau, les namespaces et cgroups (ce qu'est un conteneur) et la journalisation centralisée.
 

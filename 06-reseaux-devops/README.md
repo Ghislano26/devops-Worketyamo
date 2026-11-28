@@ -1,5 +1,11 @@
 # Module 06 — Réseaux pour DevOps
 
+## 📋 Prérequis
+
+- **Modules obligatoires** : [00 Installation](../00-installation-ubuntu-vm/README.md), [01 Linux fondamentaux](../01-linux-fondamentaux/README.md), [02 Linux intermédiaire](../02-linux-intermediaire/README.md), [03 Linux avancé](../03-linux-avance/README.md).
+- **Modules recommandés** : [04 Linux expert](../04-linux-expert/README.md).
+- Voir [PREREQUISITES.md](../PREREQUISITES.md) pour la matrice complète.
+
 ## Pourquoi ce module ?
 
 Les modules Linux ([01](../01-linux-fondamentaux/cours/01-introduction-linux.md) à [04](../04-linux-expert/cours/01-noyau-performance.md))
@@ -9,7 +15,7 @@ réseau généraliste : il ne traite que ce qu'un ingénieur DevOps doit maîtri
 
 > Ce module **complète** le [cours réseau de base du module 02](../02-linux-intermediaire/cours/03-reseaux-base.md) sans le répéter : vous y avez vu `ip`, `ping`, `ss`, `dig` ; ici, on explique **comment ça fonctionne** et **comment diagnostiquer**.
 
-## Prérequis
+## Prérequis techniques
 
 - Modules 00 à 03 terminés (la console, `systemd`, SSH, Bash). Le module 04 (namespaces) est **fortement recommandé** pour l'atelier 03.
 - Une VM Ubuntu 24.04 avec accès Internet et `sudo` ; snapshot pris avant chaque atelier.

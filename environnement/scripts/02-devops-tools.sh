@@ -5,13 +5,14 @@ set -euo pipefail
 
 KUBECTL_VERSION="v1.30.5"
 HELM_VERSION="v3.16.1"
-TRIVY_VERSION="0.56.1"
+TRIVY_VERSION="0.77.0"
 SYFT_VERSION="v1.14.0"
 ACT_VERSION="0.2.68"
 SHELLCHECK_VERSION="v0.10.0"
 YQ_VERSION="v4.44.3"
 
 BIN_DIR="/usr/local/bin"
+export PATH="$BIN_DIR:$PATH"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -124,16 +125,16 @@ fi
 # --- Complétions bash ----------------------------------------------------------------------------
 log "Complétions bash"
 install -d /etc/bash_completion.d
-kubectl completion bash > /etc/bash_completion.d/kubectl
-helm completion bash    > /etc/bash_completion.d/helm
+"$BIN_DIR/kubectl" completion bash > /etc/bash_completion.d/kubectl
+"$BIN_DIR/helm" completion bash    > /etc/bash_completion.d/helm
 echo 'alias k=kubectl' > /etc/profile.d/kubectl-alias.sh
 
 # --- Récapitulatif ---------------------------------------------------------------------------------
 log "Versions installées :"
-kubectl version --client | head -n 1
-helm version --short
-trivy --version | head -n 1
-syft version | grep -i '^version'
-act --version
-shellcheck --version | grep '^version'
-yq --version
+"$BIN_DIR/kubectl" version --client | sed -n '1p'
+"$BIN_DIR/helm" version --short
+"$BIN_DIR/trivy" --version | sed -n '1p'
+"$BIN_DIR/syft" version | grep -i '^version'
+"$BIN_DIR/act" --version
+"$BIN_DIR/shellcheck" --version | grep '^version'
+"$BIN_DIR/yq" --version

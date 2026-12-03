@@ -812,6 +812,7 @@ Ce sont des variantes normales. Les cours expliquent comment les **identifier** 
 
 | Ressource | Contenu |
 |---|---|
+| [`CARNET-DE-BORD.md`](CARNET-DE-BORD.md) | Historique des problèmes rencontrés dans le dépôt et des correctifs appliqués |
 | [`GUIDE-ENVIRONNEMENT.md`](GUIDE-ENVIRONNEMENT.md) | Guide compagnon de l'environnement : installation, usage quotidien, snapshots, dépannage, migration, FAQ |
 | [`environnement/CHEATSHEET.md`](environnement/CHEATSHEET.md) · [`environnement/SCENARIOS.md`](environnement/SCENARIOS.md) | Cheatsheet imprimable · scénarios concrets |
 | [`ressources/cheatsheets/commandes-linux.md`](ressources/cheatsheets/commandes-linux.md) | Aide-mémoire des commandes Linux |

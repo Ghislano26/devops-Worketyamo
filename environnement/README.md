@@ -7,7 +7,7 @@
 
 Une VM unique et identique pour tous n'est plus garantie. À la place, chacun construit sa VM avec **les mêmes ingrédients** :
 
-- une **box publique officielle** `rockylinux/9`, épinglée à une version mineure (`~> 9.4`) ;
+- une **image Vagrant VirtualBox officielle** de Rocky Linux 9 téléchargée depuis le dépôt Rocky ;
 - un **provisioning shell idempotent** qui installe toujours les **mêmes outils**, en **versions épinglées** (kubectl, helm, trivy, syft, act, shellcheck, yq) ;
 - un **journal de bord** où chacun documente son installation (voir plus bas).
 
@@ -46,7 +46,7 @@ make ssh         # se connecte à la VM
 
 ### Ce qui se passe pendant le `vagrant up`
 
-1. **Téléchargement de la box publique** `rockylinux/9` (≈ 800 Mo, une seule fois ; ensuite elle est en cache).
+1. **Téléchargement de l'image Vagrant Rocky Linux 9** depuis le dépôt officiel Rocky (environ 350 Mo, une seule fois ; ensuite elle est en cache).
 2. **Création de la VM** dans VirtualBox : 4 Go de RAM, 2 vCPU, réseau NAT + réseau privé `192.168.56.10`, dossier partagé `/vagrant` = **racine du dépôt**.
 3. **Exécution automatique des 3 scripts de provisioning** (5 à 15 minutes selon ta connexion) :
    - [`scripts/01-base.sh`](scripts/01-base.sh) : dépôt EPEL, paquets de base (`vim`, `git`, `tmux`, `podman`, `man-db`, `bind-utils`, `sysstat`, `htop`…), prompt, `git` ;
@@ -80,7 +80,7 @@ environnement/
 |---|---|---|---|---|
 | `kubectl` | v1.30.5 | | `act` | 0.2.68 |
 | `helm` | v3.16.1 | | `shellcheck` | v0.10.0 |
-| `trivy` | 0.56.1 | | `yq` | v4.44.3 |
+| `trivy` | 0.77.0 | | `yq` | v4.44.3 |
 | `syft` | v1.14.0 | | `podman`, `git` | version du dépôt Rocky |
 
 Les **paquets système** (`dnf`) sont ceux du jour : c'est la part de « divergence contrôlée » : deux étudiants construisant leur VM à des dates différentes peuvent avoir des versions de paquets légèrement différentes, mais les outils DevOps ci-dessus sont identiques.
@@ -92,5 +92,5 @@ Packer (construire une **box custom** déjà provisionnée) est **optionnel**, r
 ## Limites et points d'attention
 
 - **Non testé de bout en bout** : ces fichiers ont été validés statiquement (`bash -n`, `shellcheck`, `ruby -c`, `make -n`). Le premier `vagrant up` réel est à observer et à corriger si besoin.
-- **La box publique est mise à jour par Rocky** : `~> 9.4` accepte toute version `≥ 9.4` et `< 10`. Note la version utilisée (`vagrant box list`) dans ton journal.
+- **L'image de base est épinglée dans `vagrant/Vagrantfile`**. Quand Rocky publie une nouvelle image, mets à jour son URL et note la version utilisée (`vagrant box list`) dans ton journal.
 - **Réseau privé `192.168.56.10`** : sous Linux/macOS, VirtualBox exige que la plage soit autorisée dans `/etc/vbox/networks.conf` (`* 192.168.56.0/21`).

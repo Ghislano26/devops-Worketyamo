@@ -208,7 +208,7 @@ make up                  # équivalent : cd vagrant && vagrant up
 
 **Ce qui se passe** (5 à 15 minutes la première fois, davantage si ta connexion est lente) :
 
-1. **Téléchargement de la box publique `rockylinux/9`** (≈ 800 Mo). Elle est mise en cache : les fois suivantes, cette étape est instantanée. Vagrant choisit la dernière version `~> 9.4` (au moins 9.4, jamais 10).
+1. **Téléchargement de l'image Vagrant officielle Rocky Linux 9** (environ 350 Mo). L'URL de l'image VirtualBox est définie dans `environnement/vagrant/Vagrantfile` et le fichier est mis en cache par Vagrant.
 2. **Création de la VM** dans VirtualBox : 4 Go de RAM, 2 vCPU, réseau NAT + réseau privé `192.168.56.10`, dossier partagé `/vagrant` (la racine du dépôt), nom d'hôte `devops-lab`.
 3. **Exécution automatique des 3 scripts de provisioning**, dans l'ordre (leur sortie s'affiche en direct, préfixée par `==> [01-base]`, etc.) :
    - `01-base.sh` : dépôt **EPEL**, paquets de base (`vim`, `git`, `tmux`, `podman`, `man-db`, `bind-utils`, `sysstat`, `htop`…), prompt, configuration de `git` ;
@@ -730,7 +730,7 @@ Les ressources de la VM (RAM, CPU, disque) sont définies dans le **`Vagrantfile
 # Extrait du Vagrantfile (environnement/vagrant/Vagrantfile)
 Vagrant.configure("2") do |config|
   config.vm.box = "rockylinux/9"
-  config.vm.box_version = "~> 9.4"
+  config.vm.box_url = "https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-Vagrant-Vbox-9.9-20261112.0.x86_64.vagrant.virtualbox.box"
   config.vm.hostname = "devops-lab"
   config.vm.network "private_network", ip: "192.168.56.10"
   config.vm.synced_folder "../..", "/vagrant", type: "virtualbox"
@@ -841,7 +841,7 @@ sudo dnf upgrade --security -y # seulement les mises à jour de sécurité
 
 ### 8.2 Mettre à jour la box elle-même
 
-La box publique `rockylinux/9` est mise à jour par le projet Rocky Linux. Ton `Vagrantfile` utilise `box_version = "~> 9.4"` (toute version **au moins 9.4 et jamais 10**) et `box_check_update = false` : Vagrant **ne vérifie pas** les nouveautés tout seul. Tu mets à jour **uniquement si une consigne l'indique ou si tu recrées ta VM** :
+L'image Vagrant officielle est épinglée par son URL dans le `Vagrantfile` et `box_check_update = false` : Vagrant **ne vérifie pas** les nouveautés tout seul. Pour adopter une nouvelle image, mets à jour l'URL dans `environnement/vagrant/Vagrantfile`, puis recrée la VM si une consigne l'indique. `vagrant box update` ne met pas à jour cette URL directe.
 
 ```bash
 cd environnement/vagrant
@@ -948,7 +948,7 @@ Voir le [chapitre 11 — Migration](#11-migration-vers-une-autre-machine).
 |---|---|---|---|
 | 1 | `vagrant up` → « VT-x is not available » / « VERR_VMX_NO_VMX » | Virtualisation désactivée dans le BIOS/UEFI | Activer VT-x/AMD-V ([étape 1](#étape-1--vérifier-la-virtualisation-matérielle)) |
 | 2 | `vagrant up` → « Hyper-V must be disabled » / VM très lente sous Windows | Hyper-V ou la plateforme d'hyperviseur Windows est active | Voir § 10.2 |
-| 3 | `vagrant up` → « Box 'rockylinux/9' could not be found » / « could not find a version matching ~> 9.4 for provider virtualbox » | Pas d'accès Internet au catalogue, ou version/provider indisponible | Vérifier la connexion, `vagrant box list`, puis `vagrant box add rockylinux/9 --provider virtualbox` (§ 10.9) |
+| 3 | `vagrant up` → erreur de version/provider pour `rockylinux/9` | Ancienne configuration qui résout la box via le catalogue Vagrant | Récupérer le Vagrantfile corrigé, puis relancer `make up` ; l'image vient directement du dépôt Rocky (§ 10.9) |
 | 4 | `vagrant ssh` → « Permission denied (publickey) » | Clés SSH de Vagrant désynchronisées | `vagrant reload` puis, sinon, recréer (§ 10.3) |
 | 5 | VM très lente | RAM insuffisante, virtualisation absente | Augmenter `vb.memory`, [§ 7.5](#75-la-vm-est-lente--que-faire-) |
 | 6 | Pas de connexion Internet dans la VM | NAT ou DNS cassé | `vagrant reload` ; `cat /etc/resolv.conf` ; § 10.4 |
@@ -1076,11 +1076,10 @@ sudo dmesg --level=err | tail             # erreurs du noyau
 ```bash
 cd environnement/vagrant
 vagrant box list                              # la box rockylinux/9 est-elle déjà dans le cache ?
-vagrant box add rockylinux/9 --provider virtualbox     # (re)télécharge explicitement
-vagrant box remove rockylinux/9 --force       # si le cache est corrompu, puis box add
+vagrant up                                      # l'URL Rocky est définie dans le Vagrantfile
 ```
 
-Le catalogue est <https://app.vagrantup.com/rockylinux/boxes/9> : vérifie qu'une version **9.x ≥ 9.4** existe pour le provider `virtualbox`. Un pare-feu d'entreprise ou un VPN peut bloquer `app.vagrantup.com` : change de réseau (partage de connexion du téléphone) le temps du téléchargement.
+Le Vagrantfile utilise l'archive VirtualBox officielle du [dépôt Rocky Linux](https://dl.rockylinux.org/pub/rocky/9/images/x86_64/). Si le téléchargement échoue, vérifie l'accès à `dl.rockylinux.org` et relance `make up`.
 
 **Téléchargement très lent**
 
@@ -1463,9 +1462,9 @@ VBoxManage list hostonlyifs                       # réseaux « host-only »
 |---|---|---|
 | **VirtualBox** | 7.0 | 7.x recommandé ; vérifier avec `VBoxManage --version` |
 | **Vagrant** | 2.4 | `vagrant --version` |
-| **Box `rockylinux/9`** | 9.4 (`~> 9.4` : ≥ 9.4 et < 10) | Box publique officielle, provider `virtualbox` ; `vagrant box list` |
+| **Image Rocky Linux** | Rocky Linux 9, VirtualBox x86_64 | URL officielle épinglée dans `environnement/vagrant/Vagrantfile` |
 | **Rocky Linux** (dans la VM) | 9.x | `cat /etc/rocky-release` |
-| **Outils DevOps** (provisionnés) | `kubectl` v1.30.5 · `helm` v3.16.1 · `trivy` 0.56.1 · `syft` v1.14.0 · `act` 0.2.68 · `shellcheck` v0.10.0 · `yq` v4.44.3 | Versions épinglées dans `environnement/scripts/02-devops-tools.sh` |
+| **Outils DevOps** (provisionnés) | `kubectl` v1.30.5 · `helm` v3.16.1 · `trivy` 0.77.0 · `syft` v1.14.0 · `act` 0.2.68 · `shellcheck` v0.10.0 · `yq` v4.44.3 | Versions épinglées dans `environnement/scripts/02-devops-tools.sh` |
 | **Matériel** | 8 Go de RAM, ≈ 30 Go de disque libre, virtualisation VT-x/AMD-V | Voir le [§ 1.4](#14-prérequis-matériels) |
 
 > 📌 Note les versions réellement utilisées (`VBoxManage --version`, `vagrant --version`, `vagrant box list`) dans ton **journal de bord**.

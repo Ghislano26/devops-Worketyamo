@@ -62,6 +62,9 @@ sudo -u vagrant git config --global user.email "student@worketyamo.local"
 sudo -u vagrant git config --global init.defaultBranch main
 sudo -u vagrant git config --global pull.rebase false
 
+# Le compte vagrant doit appartenir à wheel pour correspondre aux prérequis du cursus.
+usermod -aG wheel vagrant
+
 # --- Vim de base -----------------------------------------------------------------------------
 echo "==> [01-base] Configuration de vim"
 cat > /home/vagrant/.vimrc <<'EOF'
